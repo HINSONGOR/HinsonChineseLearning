@@ -7018,7 +7018,10 @@ function initPinyin2(q){
   if(PY2.keyHandler){ document.removeEventListener('keydown',PY2.keyHandler); }
   PY2.keyHandler=py2GlobalKeydown;
   document.addEventListener('keydown',PY2.keyHandler);
-  document.querySelectorAll('.py2-tone-chip').forEach(c=>c.classList.remove('selected'));
+  /* submitPinyin2 locks the chips (pointer-events:none) after each answer; the chips
+     are static HTML shared by every question, so they must be unlocked here or the
+     tone can no longer be picked from question 2 onwards. */
+  document.querySelectorAll('.py2-tone-chip').forEach(c=>{ c.classList.remove('selected'); c.style.pointerEvents=''; });
   document.getElementById('py2-submit-btn').disabled=true;
   const area=document.getElementById('py2-grid-area');
   area.innerHTML='';
